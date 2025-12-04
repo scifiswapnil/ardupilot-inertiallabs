@@ -158,7 +158,7 @@ bool AP_ExternalAHRS_InertialLabs::check_uart()
     buffer_ofs += n;
 
     if (buffer_ofs < sizeof(ILabsHeader)) {
-        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "ILAB: packet skipping");
+        // GCS_SEND_TEXT(MAV_SEVERITY_INFO, "ILAB: packet skipping");
         return true;
     }
 

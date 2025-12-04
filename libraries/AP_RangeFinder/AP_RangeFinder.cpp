@@ -64,6 +64,7 @@
 #include "AP_RangeFinder_JRE_Serial.h"
 #include "AP_RangeFinder_Ainstein_LR_D1.h"
 #include "AP_RangeFinder_RDS02UF.h"
+#include "AP_RangeFinder_LightWare_GRF_I2C.h"
 
 #include <AP_BoardConfig/AP_BoardConfig.h>
 #include <AP_Logger/AP_Logger.h>
@@ -333,6 +334,26 @@ void RangeFinder::detect_instance(uint8_t instance, uint8_t& serial_instance)
         }
         break;
 #endif  // AP_RANGEFINDER_LWI2C_ENABLED
+
+#if AP_RANGEFINDER_LIGHTWARE_GRF_I2C_ENABLED
+    case Type::LIGHTWARE_GRF_I2C:
+        if (params[instance].address) {
+            #ifndef HAL_BUILD_AP_PERIPH
+                if (!hal.util->was_watchdog_armed()) {
+                    hal.scheduler->delay(1500);
+                }
+            #endif            
+            FOREACH_I2C(i) {
+                if (_add_backend(AP_RangeFinder_LightWareGRF_I2C::detect(state[instance], params[instance],
+                                                                     hal.i2c_mgr->get_device(i, params[instance].address)),
+                                 instance)) {
+                    break;
+                }
+            }
+        }
+        break;
+#endif
+
 #if AP_RANGEFINDER_TRI2C_ENABLED
     case Type::TRI2C:
         if (params[instance].address) {
