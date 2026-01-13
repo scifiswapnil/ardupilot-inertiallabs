@@ -59,7 +59,7 @@ private:
 
     // Registers used (from manual + Arduino sample)
     static constexpr uint8_t GRF5_REG_MODE          = 120; // enable/verify register mode
-    static constexpr uint8_t GRF5_REG_DISTANCE_OUT  = 27;  // 32-bit bitmask controlling reg 44 layout
+    static constexpr uint8_t GRF5_REG_DISTANCE_CONFIG  = 27;  // 32-bit bitmask controlling reg 44 layout
     static constexpr uint8_t GRF5_REG_DISTANCE_CM   = 44;  // 8-byte distance/strength block
     static constexpr uint8_t GRF5_REG_UPDATE_RATE   = 74;  // Hz in 0.1 steps (rate * 10)
 
